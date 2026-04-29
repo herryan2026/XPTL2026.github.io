@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title id="pageTitle">中加数学教育共享平台</title>
+    <style>
+        /* ========== 原有样式（完整保留，未作任何修改） ========== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', sans-serif;
+            min-height: 100vh;
+            background: url('https://images.pexels.com/photos/3601425/pexels-photo-3601425.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2') no-repeat center center/cover;
+            transition: background-image 0.3s ease;
+            position: relative;
+        }
+        body::before { content: ""; position: fixed; top:0; left:0; width:100%; height:100%; background-color: rgba(0,0,0,0.12); pointer-events: none; z-index:0; }
+        .app-wrapper { position: relative; z-index: 2; width:100%; min-height:100vh; display:flex; flex-direction:column; backdrop-filter: blur(0.5px); }
+        
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 20px 40px;
+            background: transparent;
+            color: white;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .brand { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+        .brand-icon {
+            width: 52px;
+            height: 52px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 20px;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.5);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            letter-spacing: 2px;
+            font-family: 'Inter', 'Arial Black', sans-serif;
+        }
+        .brand-icon span { transform: scale(1.02); text-shadow: 0 2px 5px rgba(0,0,0,0.2); letter-spacing: 0; }
+        .app-name .zh { font-size:1.9rem; font-weight:700; white-space:nowrap; }
+        .app-name .en { font-size:1rem; font-weight:500; letter-spacing:2.5px; text-transform:uppercase; white-space:nowrap; }
+        .right-actions { display: flex; align-items: center; gap: 25px; margin-left: auto; flex-shrink: 0; }
+        .role-switch {
+            display: flex;
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(12px);
+            border-radius: 60px;
+            padding: 5px;
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+        .role-btn {
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+            color: white;
+            transition: 0.2s;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.3;
+            white-space: nowrap;
+            min-width: 80px;
+        }
+        .role-btn .en-hint { font-size:0.7rem; font-weight:400; opacity:0.85; text-transform:uppercase; }
+        .role-btn.active { background: rgba(255,255,255,0.9); color:#0a3a5c; box-shadow:0 6px 12px rgba(0,0,0,0.15); text-shadow:none; }
+        .role-btn.active .en-hint { color:#1e4f6b; }
+        .lang-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(12px);
+            border-radius: 40px;
+            padding: 5px 12px 5px 18px;
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+        .lang-wrapper select { background:transparent; border:none; color:white; font-weight:500; font-size:0.95rem; padding:6px 4px 6px 0; outline:none; cursor:pointer; text-shadow:0 1px 3px rgba(0,0,0,0.2); }
+        .lang-wrapper select option { background:#1e3a5f; color:white; }
+        
+        .main-content { flex:1; display: flex; align-items: center; justify-content: center; padding:20px; }
+        .login-card, .register-card, .forgot-card { width:100%; max-width:480px; background: rgba(255,255,255,0.18); backdrop-filter: blur(20px); border-radius:36px; padding:42px 36px; box-shadow:0 30px 50px rgba(0,0,0,0.25); border:1px solid rgba(255,255,255,0.35); color:white; }
+        .card-header { text-align: center; margin-bottom:36px; }
+        .card-header .main-title { font-size:2rem; font-weight:700; line-height:1.3; text-shadow:0 2px 10px rgba(0,0,0,0.2); }
+        .card-header .sub-title { font-size:0.9rem; text-transform:uppercase; letter-spacing:3px; opacity:0.85; margin-top:6px; }
+        .input-group { margin-bottom:24px; position:relative; }
+        .input-group label { display: flex; align-items: center; gap:8px; margin-bottom:8px; font-weight:500; font-size:1rem; opacity:0.95; }
+        .input-field { width:100%; padding:15px 18px; background: rgba(255,255,255,0.15); border:1.5px solid rgba(255,255,255,0.35); border-radius:24px; font-size:1rem; color:white; outline:none; backdrop-filter:blur(5px); }
+        .input-field::placeholder { color: rgba(255,255,255,0.75); font-weight:300; }
+        .input-field:focus { border-color: rgba(255,255,255,0.8); background: rgba(255,255,255,0.25); }
+        .password-wrapper { position:relative; }
+        .password-wrapper .input-field { padding-right:70px; }
+        .toggle-password { position:absolute; right:15px; top:50%; transform:translateY(-50%); background:transparent; border:1px solid rgba(255,255,255,0.3); color:white; font-size:0.85rem; font-weight:600; cursor:pointer; padding:5px 10px; border-radius:30px; backdrop-filter:blur(4px); }
+        .form-options { display: flex; justify-content: space-between; margin:18px 0 30px; }
+        .link-btn { background:none; border:none; color:#cce6ff; font-weight:600; font-size:0.95rem; cursor:pointer; text-decoration:underline; text-underline-offset:4px; }
+        .login-btn, .action-btn { width:100%; padding:15px; background:white; border:none; border-radius:50px; font-weight:700; font-size:1.2rem; color:#0a3a5c; cursor:pointer; box-shadow:0 12px 25px rgba(0,0,0,0.15); transition:0.2s; border:1px solid rgba(255,255,255,0.5); margin-top:8px; }
+        .login-btn:hover, .action-btn:hover { background:#e6f2ff; transform:translateY(-2px); }
+        .footer-note { margin-top:40px; text-align:center; font-size:0.85rem; opacity:0.85; line-height:1.7; color:white; text-shadow:0 2px 6px rgba(0,0,0,0.2); }
+        .designer-wrapper { overflow-x:auto; white-space:nowrap; -webkit-overflow-scrolling:touch; padding-bottom:4px; }
+        .designer-line { display:inline-block; white-space:nowrap; font-weight:500; }
+        
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-card {
+            width: 400px;
+            background: rgba(20,45,65,0.8);
+            backdrop-filter: blur(25px);
+            border-radius: 30px;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            text-align: center;
+        }
+        .close-modal {
+            margin-top: 20px;
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 10px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .role-selector { display:flex; gap:15px; background:rgba(255,255,255,0.1); padding:6px; border-radius:50px; margin-bottom:28px; border:1px solid rgba(255,255,255,0.2); }
+        .role-option { flex:1; text-align:center; padding:10px 0; border-radius:40px; font-weight:600; cursor:pointer; background:transparent; color:white; }
+        .role-option.active { background:rgba(255,255,255,0.9); color:#0a3a5c; }
+        .back-link { text-align:center; margin-top:25px; }
+        .back-link button { background:none; border:none; color:#cce6ff; font-weight:500; cursor:pointer; text-decoration:underline; font-size:0.9rem; }
+        
+        .dashboard { min-height:100vh; background:rgba(0,0,0,0.4); backdrop-filter:blur(8px); }
+        .dashboard-header { display:flex; justify-content:space-between; align-items:center; padding:16px 32px; background:rgba(0,0,0,0.5); backdrop-filter:blur(12px); border-bottom:1px solid rgba(255,255,255,0.2); }
+        .avatar-area { display:flex; align-items:center; gap:12px; cursor:pointer; }
+        .avatar { width:48px; height:48px; background:rgba(255,255,255,0.2); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:24px; border:2px solid rgba(255,255,255,0.5); }
+        .settings-btn { background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3); padding:8px 18px; border-radius:40px; cursor:pointer; }
+        .admin-layout { display:flex; }
+        .sidebar { width:260px; background:rgba(0,0,0,0.4); backdrop-filter:blur(12px); min-height:calc(100vh - 80px); padding:24px 16px; border-right:1px solid rgba(255,255,255,0.2); }
+        .sidebar-item { padding:12px 20px; margin:8px 0; border-radius:32px; cursor:pointer; transition:0.2s; font-weight:500; }
+        .sidebar-item:hover, .sidebar-item.active { background:rgba(255,255,255,0.25); }
+        .main-content { flex:1; padding:24px; overflow-x:auto; }
+        .data-table { width:100%; border-collapse:collapse; color:white; background:rgba(0,0,0,0.3); border-radius:20px; overflow:hidden; }
+        .data-table th, .data-table td { padding:12px 16px; text-align:left; border-bottom:1px solid rgba(255,255,255,0.2); }
+        .data-table th { background:rgba(0,0,0,0.5); font-weight:600; }
+        button { background:rgba(255,255,255,0.2); border:1px solid rgba(255,255,255,0.4); padding:6px 14px; border-radius:30px; color:white; cursor:pointer; transition:0.2s; }
+        button:hover { background:rgba(255,255,255,0.4); }
+        .news-card { background:rgba(255,255,255,0.1); border-radius:24px; padding:20px; margin-bottom:20px; backdrop-filter:blur(8px); }
+        .modal { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); backdrop-filter:blur(8px); display:flex; align-items:center; justify-content:center; z-index:1000; }
+        .modal-content { background:rgba(20,45,65,0.95); backdrop-filter:blur(20px); border-radius:32px; padding:32px; width:500px; max-width:90%; color:white; }
+        .flex-between { display:flex; justify-content:space-between; align-items:center; }
+        .mt-4 { margin-top:16px; }
+        .text-center { text-align:center; }
+        .chat-container { height:500px; display:flex; flex-direction:column; background:rgba(0,0,0,0.3); border-radius:24px; overflow:hidden; }
+        .chat-users { display:flex; gap:8px; padding:12px; background:rgba(0,0,0,0.5); flex-wrap:wrap; border-bottom:1px solid rgba(255,255,255,0.2); }
+        .chat-user-item { padding:6px 12px; border-radius:30px; background:rgba(255,255,255,0.2); cursor:pointer; }
+        .chat-user-item.active { background:white; color:#0a3a5c; }
+        .chat-messages { flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:12px; }
+        .chat-bubble { max-width:70%; padding:10px 14px; border-radius:20px; background:rgba(255,255,255,0.2); align-self:flex-start; }
+        .chat-bubble.self { align-self:flex-end; background:rgba(0,100,200,0.6); }
+        .chat-input-area { display:flex; padding:12px; background:rgba(0,0,0,0.5); gap:8px; }
+        .chat-input { flex:1; padding:10px; border-radius:30px; border:none; background:rgba(255,255,255,0.2); color:white; }
+        
+        @media (max-width: 700px) {
+            .top-bar { flex-wrap: wrap; }
+            .right-actions { margin-left: 0; width: 100%; justify-content: flex-end; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-wrapper" id="appRoot"></div>
+
+<script>
+    (function(){
+        // ---------- 全局常量 ----------
+        const ADMIN_ACCOUNTS = ['xkx2026', 'pqc2026', 'herryan2026', 'tss2026'];
+        const countryList = ["China","Canada","USA","UK","France","Germany","Japan","Australia","Brazil","India","South Africa","Nigeria","Egypt","Mexico","Russia","Italy","Spain","Netherlands","Sweden","Norway","Finland","Denmark","Poland","Turkey","Saudi Arabia","UAE","Thailand","Vietnam","Indonesia","Philippines","Pakistan","Bangladesh","Argentina","Chile","Peru","Colombia","Venezuela","Kenya","Ghana","Morocco","Algeria","Tunisia","Ukraine","Romania","Czech","Hungary","Portugal","Greece","Israel","Singapore","Malaysia","New Zealand","Ireland","Belgium","Switzerland","Austria","Croatia","Serbia","Bulgaria","Lithuania","Latvia","Estonia","Slovakia","Slovenia","Iceland","Luxembourg","Malta","Cyprus","Bahrain","Qatar","Kuwait","Oman","Jordan","Lebanon","Sri Lanka","Nepal","Myanmar","Cambodia","Laos","Mongolia","Uzbekistan","Kazakhstan","Azerbaijan","Georgia","Armenia","Albania","Bosnia","North Macedonia","Montenegro","Belarus","Moldova","Kyrgyzstan","Tajikistan","Turkmenistan","Afghanistan","Iran","Iraq","Syria","Yemen","Palestine","Libya","Sudan","South Sudan","Eritrea","Ethiopia","Somalia","Djibouti","Chad","Niger","Mali","Mauritania","Senegal","Gambia","Guinea","Guinea-Bissau","Sierra Leone","Liberia","Côte d'Ivoire","Burkina Faso","Benin","Togo","Cameroon","Central African Republic","Equatorial Guinea","Gabon","Congo","DRC","Rwanda","Burundi","Uganda","Tanzania","Malawi","Zambia","Zimbabwe","Mozambique","Botswana","Namibia","Angola","Eswatini","Lesotho","Madagascar","Comoros","Mauritius","Seychelles","Cabo Verde","Sao Tome","Papua New Guinea","Fiji","Solomon Islands","Vanuatu","Samoa","Tonga","Micronesia","Marshall Islands","Palau","Nauru","Tuvalu","Kiribati","Trinidad and Tobago","Guyana","Suriname","Belize","Bahamas","Barbados","Saint Lucia","Grenada","Saint Vincent","Antigua","Dominica","Saint Kitts","Jamaica","Haiti","Dominican Republic","Cuba","Puerto Rico","Guam","New Caledonia","French Polynesia","East Timor","Brunei","Maldives","Bhutan","Monaco","Liechtenstein","Andorra","San Marino","Vatican"];
+        
+        const STORAGE_USERS = 'math_users';
+        const STORAGE_NEWS = 'math_news';
+        const STORAGE_SESSION = 'math_session';
+        const STORAGE_ADMIN_CHAT = 'admin_chat';
+        
+        function getUsers() { return JSON.parse(localStorage.getItem(STORAGE_USERS) || '[]'); }
+        function saveUsers(users) { localStorage.setItem(STORAGE_USERS, JSON.stringify(users)); }
+        function getNews() { return JSON.parse(localStorage.getItem(STORAGE_NEWS) || '[]'); }
+        function saveNews(news) { localStorage.setItem(STORAGE_NEWS, JSON.stringify(news)); }
+        function getSession() { return JSON.parse(localStorage.getItem(STORAGE_SESSION) || 'null'); }
+        function setSession(session) { localStorage.setItem(STORAGE_SESSION, JSON.stringify(session)); }
+        function clearSession() { localStorage.removeItem(STORAGE_SESSION); }
+        function getAdminChats() { return JSON.parse(localStorage.getItem(STORAGE_ADMIN_CHAT) || '{}'); }
+        function saveAdminChats(chats) { localStorage.setItem(STORAGE_ADMIN_CHAT, JSON.stringify(chats)); }
+        
+        function initData() {
+            let users = getUsers();
+            if(users.length === 0) {
+                for(let acc of ADMIN_ACCOUNTS) {
+                    users.push({ account:acc, password:acc, role:'admin', country:'China', realName:acc, nickname:acc, gender:'', birthday:'', online:false, totalSeconds:0, lastLoginTime:null, registerTime:Date.now() });
+                }
+                users.push({ account:"student1", password:"Abc123456", role:"student", country:"Canada", realName:"李华", nickname:"Alice", gender:"女", birthday:"2000-01-01", online:false, totalSeconds:0, lastLoginTime:null, registerTime:Date.now() });
+                users.push({ account:"teacher1", password:"Abc123456", role:"teacher", country:"China", realName:"王老师", nickname:"Mr.Wang", gender:"男", birthday:"1985-05-20", online:false, totalSeconds:0, lastLoginTime:null, registerTime:Date.now() });
+                saveUsers(users);
+            }
+            let news = getNews();
+            if(news.length === 0) {
+                news.push({ id: Date.now(), title: "欢迎使用中加数学平台", content: "<p>管理端可发布图文头条，学生/教师端实时查看。</p>", image: null, publishTime: Date.now() });
+                saveNews(news);
+            }
+            if(Object.keys(getAdminChats()).length === 0) saveAdminChats({});
+        }
+        initData();
+        
+        // ---------- 完整多语言包（所有语言均已翻译） ----------
+        const i18n = {
+            zh: { 
+                title:'中加数学教育共享平台',
+                appZh:'中加数学教育共享平台', appEn:'CHINA-CARIBBEAN MATH SHARING PLATFORM', 
+                loginTitle:'为了我们共同的数学教育', loginSub:'中国-加勒比数学教育在线共享平台', 
+                accountLabel:'👤 账号', pwdLabel:'🔒 密码', forgot:'忘记密码', register:'注册账号', loginBtn:'登 录', 
+                designer:'© 设计者: 许可欣 · 潘麒丞 · 陶守顺 · 罗文力琰', 
+                contact:'📬 联系我们: xkxpqctssherryan2026@hznu.edu', 
+                slogan:'愿中加数学之桥，连接智慧与未来', modalTitle:'提示', 
+                teacher:'教师端', student:'学生端', admin:'管理端', 
+                showPwd:'显示', hidePwd:'隐藏', regTitle:'注册新账号', regSub:'加入我们', 
+                regAccountLabel:'👤 账号', regPwdLabel:'🔒 密码', regConfirmLabel:'✓ 确认密码', regBtn:'注 册', 
+                forgotTitle:'重置密码', forgotSub:'重置密码', forgotAccountLabel:'👤 账号', forgotNewPwdLabel:'🔒 新密码', resetBtn:'重置密码', 
+                roleTeacher:'教师', roleStudent:'学生', 
+                loginPlaceholder:'请输入账号', pwdPlaceholder:'··········', 
+                regAccountPlaceholder:'请输入账号', regPwdPlaceholder:'至少8位，含大小写', regConfirmPlaceholder:'再次输入密码', 
+                forgotAccountPlaceholder:'输入注册账号', forgotNewPwdPlaceholder:'新密码 (至少8位，含大小写)', 
+                fill_all:'请填写完整', login_fail:'账号或密码错误',
+                teacherEnHint:'教师', studentEnHint:'学生', adminEnHint:'管理',
+                pwd_complexity:'密码必须至少8位且同时包含大写字母和小写字母',
+                countryLabel:'🌍 国家或地区', realNameLabel:'📛 真实姓名', realNamePlaceholder:'请输入真实姓名',
+                userManage:'账号管理', timeManage:'时长管理', newsManage:'信息发布', adminChat:'管理员对话',
+                account:'账号', password:'密码', role:'身份', country:'国家/地区', realName:'真实姓名', onlineStatus:'在线状态', action:'操作',
+                forceOffline:'强制下线', deleteAccount:'删除账号', cannotDelete:'不可删除', online:'在线', offline:'离线',
+                confirmDelete:'确定要删除账号 {account} 吗？此操作不可恢复。', deleteSuccess:'删除成功'
+            },
+            en: { 
+                title:'China-Caribbean Math Sharing Platform',
+                appZh:'China-Caribbean Math Sharing', appEn:'CHINA-CARIBBEAN MATH SHARING PLATFORM', 
+                loginTitle:'For Our Shared Mathematics Education', loginSub:'China-Caribbean Online Platform', 
+                accountLabel:'👤 Username', pwdLabel:'🔒 Password', forgot:'Forgot Password', register:'Sign Up', loginBtn:'LOGIN', 
+                designer:'© Designers: Kexin Xu · Qicheng Pan · Shoushun Tao · Herryan Luo', 
+                contact:'📬 Contact: xkxpqctssherryan2026@hznu.edu', 
+                slogan:'May the China-Caribbean math bridge connect wisdom and future', modalTitle:'Notice', 
+                teacher:'Teacher', student:'Student', admin:'Admin', 
+                showPwd:'Show', hidePwd:'Hide', regTitle:'Register', regSub:'Create Account', 
+                regAccountLabel:'👤 Username', regPwdLabel:'🔒 Password', regConfirmLabel:'✓ Confirm', regBtn:'REGISTER', 
+                forgotTitle:'Reset Password', forgotSub:'Reset', forgotAccountLabel:'👤 Username', forgotNewPwdLabel:'🔒 New Password', resetBtn:'RESET', 
+                roleTeacher:'Teacher', roleStudent:'Student', 
+                loginPlaceholder:'Enter username', pwdPlaceholder:'··········', 
+                regAccountPlaceholder:'Enter username', regPwdPlaceholder:'At least 8 chars, include uppercase & lowercase', regConfirmPlaceholder:'Re-enter password', 
+                forgotAccountPlaceholder:'Enter username', forgotNewPwdPlaceholder:'New password (min 8, uppercase & lowercase)', 
+                fill_all:'Please fill in all fields', login_fail:'Invalid username or password',
+                teacherEnHint:'TEACHER', studentEnHint:'STUDENT', adminEnHint:'ADMIN',
+                pwd_complexity:'Password must be at least 8 characters and contain both uppercase and lowercase letters',
+                countryLabel:'🌍 Country/Region', realNameLabel:'📛 Full Name', realNamePlaceholder:'Enter your full name',
+                userManage:'User Management', timeManage:'Time Management', newsManage:'News Publishing', adminChat:'Admin Chat',
+                account:'Account', password:'Password', role:'Role', country:'Country/Region', realName:'Full Name', onlineStatus:'Status', action:'Action',
+                forceOffline:'Force Logout', deleteAccount:'Delete Account', cannotDelete:'Cannot Delete', online:'Online', offline:'Offline',
+                confirmDelete:'Are you sure you want to delete account {account}? This action cannot be undone.', deleteSuccess:'Account deleted'
+            },
+            fr: {
+                title:'Plateforme de partage mathématique Chine-Caraïbes',
+                appZh:'Partage Mathématique Chine-Caraïbes', appEn:'PLATEFORME DE PARTAGE MATHÉMATIQUE CHINE-CARAÏBES',
+                loginTitle:'Pour notre éducation mathématique commune', loginSub:'Plateforme en ligne Chine-Caraïbes',
+                accountLabel:'👤 Identifiant', pwdLabel:'🔒 Mot de passe', forgot:'Mot de passe oublié', register:"S'inscrire", loginBtn:'CONNEXION',
+                designer:'© Concepteurs: Kexin Xu · Qicheng Pan · Shoushun Tao · Herryan Luo',
+                contact:'📬 Contact: xkxpqctssherryan2026@hznu.edu',
+                slogan:'Que le pont mathématique Chine-Caraïbes relie la sagesse et l\'avenir', modalTitle:'Information',
+                teacher:'Enseignant', student:'Étudiant', admin:'Admin',
+                showPwd:'Afficher', hidePwd:'Masquer', regTitle:"S'inscrire", regSub:'Créer un compte',
+                regAccountLabel:'👤 Identifiant', regPwdLabel:'🔒 Mot de passe', regConfirmLabel:'✓ Confirmer', regBtn:"S'INSCRIRE",
+                forgotTitle:'Réinitialiser le mot de passe', forgotSub:'Réinitialisation', forgotAccountLabel:'👤 Identifiant', forgotNewPwdLabel:'🔒 Nouveau mot de passe', resetBtn:'RÉINITIALISER',
+                roleTeacher:'Enseignant', roleStudent:'Étudiant',
+                loginPlaceholder:'Entrez votre identifiant', pwdPlaceholder:'··········',
+                regAccountPlaceholder:'Entrez votre identifiant', regPwdPlaceholder:'8 caractères min, majuscule et minuscule', regConfirmPlaceholder:'Répétez le mot de passe',
+                forgotAccountPlaceholder:'Entrez votre identifiant', forgotNewPwdPlaceholder:'Nouveau mot de passe (8 caractères, maj/min)',
+                fill_all:'Veuillez remplir tous les champs', login_fail:'Identifiant ou mot de passe incorrect',
+                teacherEnHint:'ENSEIGNANT', studentEnHint:'ÉTUDIANT', adminEnHint:'ADMIN',
+                pwd_complexity:'Le mot de passe doit comporter au moins 8 caractères, incluant une majuscule et une minuscule',
+                countryLabel:'🌍 Pays/Région', realNameLabel:'📛 Nom complet', realNamePlaceholder:'Entrez votre nom complet',
+                userManage:'Gestion des comptes', timeManage:'Gestion du temps', newsManage:'Publication d\'actualités', adminChat:'Chat admin',
+                account:'Compte', password:'Mot de passe', role:'Rôle', country:'Pays/Région', realName:'Nom réel', onlineStatus:'Statut', action:'Action',
+                forceOffline:'Déconnecter', deleteAccount:'Supprimer', cannotDelete:'Non supprimable', online:'En ligne', offline:'Hors ligne',
+                confirmDelete:'Êtes-vous sûr de vouloir supprimer le compte {account} ? Cette action est irréversible.', deleteSuccess:'Compte supprimé'
+            },
+            es: {
+                title:'Plataforma de Matemáticas China-Caribe',
+                appZh:'Compartir Matemáticas China-Caribe', appEn:'PLATAFORMA DE MATEMÁTICAS CHINA-CARIBE',
+                loginTitle:'Por nuestra educación matemática compartida', loginSub:'Plataforma en línea China-Caribe',
+                accountLabel:'👤 Usuario', pwdLabel:'🔒 Contraseña', forgot:'Olvidé mi contraseña', register:'Registrarse', loginBtn:'INICIAR SESIÓN',
+                designer:'© Diseñadores: Kexin Xu · Qicheng Pan · Shoushun Tao · Herryan Luo',
+                contact:'📬 Contacto: xkxpqctssherryan2026@hznu.edu',
+                slogan:'Que el puente matemático China-Caribe conecte la sabiduría y el futuro', modalTitle:'Aviso',
+                teacher:'Profesor', student:'Estudiante', admin:'Admin',
+                showPwd:'Mostrar', hidePwd:'Ocultar', regTitle:'Registrarse', regSub:'Crear cuenta',
+                regAccountLabel:'👤 Usuario', regPwdLabel:'🔒 Contraseña', regConfirmLabel:'✓ Confirmar', regBtn:'REGISTRARSE',
+                forgotTitle:'Restablecer contraseña', forgotSub:'Restablecer', forgotAccountLabel:'👤 Usuario', forgotNewPwdLabel:'🔒 Nueva contraseña', resetBtn:'RESTABLECER',
+                roleTeacher:'Profesor', roleStudent:'Estudiante',
+                loginPlaceholder:'Ingrese su usuario', pwdPlaceholder:'··········',
+                regAccountPlaceholder:'Ingrese su usuario', regPwdPlaceholder:'Mínimo 8 caracteres, mayúscula y minúscula', regConfirmPlaceholder:'Repita la contraseña',
+                forgotAccountPlaceholder:'Ingrese su usuario', forgotNewPwdPlaceholder:'Nueva contraseña (mín 8, may/min)',
+                fill_all:'Por favor complete todos los campos', login_fail:'Usuario o contraseña incorrectos',
+                teacherEnHint:'PROFESOR', studentEnHint:'ESTUDIANTE', adminEnHint:'ADMIN',
+                pwd_complexity:'La contraseña debe tener al menos 8 caracteres e incluir mayúscula y minúscula',
+                countryLabel:'🌍 País/Región', realNameLabel:'📛 Nombre completo', realNamePlaceholder:'Ingrese su nombre completo',
+                userManage:'Gestión de cuentas', timeManage:'Gestión de tiempo', newsManage:'Publicación de noticias', adminChat:'Chat de administradores',
+                account:'Cuenta', password:'Contraseña', role:'Rol', country:'País/Región', realName:'Nombre real', onlineStatus:'Estado', action:'Acción',
+                forceOffline:'Forzar cierre', deleteAccount:'Eliminar cuenta', cannotDelete:'No se puede eliminar', online:'En línea', offline:'Desconectado',
+                confirmDelete:'¿Está seguro de que desea eliminar la cuenta {account}? Esta acción no se puede deshacer.', deleteSuccess:'Cuenta eliminada'
+            },
+            ru: {
+                title:'Китайско-Карибская платформа обмена математикой',
+                appZh:'Китайско-Карибский обмен математикой', appEn:'КИТАЙСКО-КАРИБСКАЯ ПЛАТФОРМА ОБМЕНА МАТЕМАТИКОЙ',
+                loginTitle:'Для нашего общего математического образования', loginSub:'Китайско-Карибская онлайн-платформа',
+                accountLabel:'👤 Логин', pwdLabel:'🔒 Пароль', forgot:'Забыли пароль?', register:'Регистрация', loginBtn:'ВОЙТИ',
+                designer:'© Дизайнеры: Kexin Xu · Qicheng Pan · Shoushun Tao · Herryan Luo',
+                contact:'📬 Контакты: xkxpqctssherryan2026@hznu.edu',
+                slogan:'Пусть китайско-карибский математический мост соединит мудрость и будущее', modalTitle:'Уведомление',
+                teacher:'Учитель', student:'Студент', admin:'Админ',
+                showPwd:'Показать', hidePwd:'Скрыть', regTitle:'Регистрация', regSub:'Создать аккаунт',
+                regAccountLabel:'👤 Логин', regPwdLabel:'🔒 Пароль', regConfirmLabel:'✓ Подтвердить', regBtn:'ЗАРЕГИСТРИРОВАТЬСЯ',
+                forgotTitle:'Сбросить пароль', forgotSub:'Сброс', forgotAccountLabel:'👤 Логин', forgotNewPwdLabel:'🔒 Новый пароль', resetBtn:'СБРОСИТЬ',
+                roleTeacher:'Учитель', roleStudent:'Студент',
+                loginPlaceholder:'Введите логин', pwdPlaceholder:'··········',
+                regAccountPlaceholder:'Введите логин', regPwdPlaceholder:'Не менее 8 символов, заглавные и строчные', regConfirmPlaceholder:'Повторите пароль',
+                forgotAccountPlaceholder:'Введите логин', forgotNewPwdPlaceholder:'Новый пароль (мин 8, заглавные и строчные)',
+                fill_all:'Пожалуйста, заполните все поля', login_fail:'Неверный логин или пароль',
+                teacherEnHint:'УЧИТЕЛЬ', studentEnHint:'СТУДЕНТ', adminEnHint:'АДМИН',
+                pwd_complexity:'Пароль должен содержать не менее 8 символов, включая заглавные и строчные буквы',
+                countryLabel:'🌍 Страна/Регион', realNameLabel:'📛 Полное имя', realNamePlaceholder:'Введите ваше полное имя',
+                userManage:'Управление аккаунтами', timeManage:'Управление временем', newsManage:'Публикация новостей', adminChat:'Чат администраторов',
+                account:'Аккаунт', password:'Пароль', role:'Роль', country:'Страна/Регион', realName:'Реальное имя', onlineStatus:'Статус', action:'Действие',
+                forceOffline:'Принудительный выход', deleteAccount:'Удалить аккаунт', cannotDelete:'Нельзя удалить', online:'В сети', offline:'Не в сети',
+                confirmDelete:'Вы уверены, что хотите удалить аккаунт {account}? Это действие необратимо.', deleteSuccess:'Аккаунт удалён'
+            },
+            ar: {
+                title:'منصة تبادل الرياضيات الصينية الكاريبية',
+                appZh:'تبادل الرياضيات الصينية الكاريبية', appEn:'منصة تبادل الرياضيات الصينية الكاريبية',
+                loginTitle:'من أجل تعليمنا الرياضي المشترك', loginSub:'المنصة الصينية الكاريبية للرياضيات عبر الإنترنت',
+                accountLabel:'👤 اسم المستخدم', pwdLabel:'🔒 كلمة المرور', forgot:'نسيت كلمة المرور', register:'تسجيل', loginBtn:'تسجيل الدخول',
+                designer:'© المصممون: Kexin Xu · Qicheng Pan · Shoushun Tao · Herryan Luo',
+                contact:'📬 الاتصال: xkxpqctssherryan2026@hznu.edu',
+                slogan:'نرجو أن يربط جسر الرياضيات الصيني الكاريبي الحكمة والمستقبل', modalTitle:'تنبيه',
+                teacher:'معلم', student:'طالب', admin:'مدير',
+                showPwd:'إظهار', hidePwd:'إخفاء', regTitle:'تسجيل', regSub:'إنشاء حساب',
+                regAccountLabel:'👤 اسم المستخدم', regPwdLabel:'🔒 كلمة المرور', regConfirmLabel:'✓ تأكيد', regBtn:'تسجيل',
+                forgotTitle:'إعادة تعيين كلمة المرور', forgotSub:'إعادة تعيين', forgotAccountLabel:'👤 اسم المستخدم', forgotNewPwdLabel:'🔒 كلمة مرور جديدة', resetBtn:'إعادة تعيين',
+                roleTeacher:'معلم', roleStudent:'طالب',
+                loginPlaceholder:'أدخل اسم المستخدم', pwdPlaceholder:'··········',
+                regAccountPlaceholder:'أدخل اسم المستخدم', regPwdPlaceholder:'8 أحرف على الأقل، حروف كبيرة وصغيرة', regConfirmPlaceholder:'أعد إدخال كلمة المرور',
+                forgotAccountPlaceholder:'أدخل اسم المستخدم', forgotNewPwdPlaceholder:'كلمة مرور جديدة (8 أحرف، كبيرة وصغيرة)',
+                fill_all:'يرجى ملء جميع الحقول', login_fail:'اسم المستخدم أو كلمة المرور غير صحيحة',
+                teacherEnHint:'معلم', studentEnHint:'طالب', adminEnHint:'مدير',
+                pwd_complexity:'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل وتحتوي على أحرف كبيرة وصغيرة',
+                countryLabel:'🌍 الدولة/المنطقة', realNameLabel:'📛 الاسم الكامل', realNamePlaceholder:'أدخل اسمك الكامل',
+                userManage:'إدارة الحسابات', timeManage:'إدارة الوقت', newsManage:'نشر الأخبار', adminChat:'دردشة المديرين',
+                account:'الحساب', password:'كلمة المرور', role:'الدور', country:'الدولة/المنطقة', realName:'الاسم الحقيقي', onlineStatus:'الحالة', action:'إجراء',
+                forceOffline:'إنهاء الجلسة قسراً', deleteAccount:'حذف الحساب', cannotDelete:'لا يمكن الحذف', online:'متصل', offline:'غير متصل',
+                confirmDelete:'هل أنت متأكد من حذف الحساب {account}؟ هذا الإجراء لا يمكن التراجع عنه.', deleteSuccess:'تم حذف الحساب'
+            },
+            pap: {
+                title:'Plataforma di Matematika China-Caribe',
+                appZh:'Comparti Matematika China-Caribe', appEn:'PLATAFORMA DI MATEMATIKA CHINA-CARIBE',
+                loginTitle:'Pa nos edukashon matemátiko kompartí', loginSub:'Plataforma online China-Caribe di matemátika',
+                accountLabel:'👤 Usuario', pwdLabel:'🔒 Kontrashá', forgot:'Olvidá kontrashá', register:'Registrá', loginBtn:'DENTRO',
+                designer:'© Diseñadónan: Kexin Xu · Qicheng Pan · Shoushun Tao · Herryan Luo',
+                contact:'📬 Kontakto: xkxpqctssherryan2026@hznu.edu',
+                slogan:'Ku e puente matemátiko China-Caribe konektá sabiduria i futuro', modalTitle:'Aviso',
+                teacher:'Profe', student:'Estudiante', admin:'Admin',
+                showPwd:'Mustra', hidePwd:'Skonde', regTitle:'Registrá', regSub:'Krea cuenta',
+                regAccountLabel:'👤 Usuario', regPwdLabel:'🔒 Kontrashá', regConfirmLabel:'✓ Konfirmá', regBtn:'REGISTRÁ',
+                forgotTitle:'Restablecé kontrashá', forgotSub:'Restablecé', forgotAccountLabel:'👤 Usuario', forgotNewPwdLabel:'🔒 Kontrashá nobo', resetBtn:'RESTABLECÉ',
+                roleTeacher:'Profe', roleStudent:'Estudiante',
+                loginPlaceholder:'Hinka usuario', pwdPlaceholder:'··········',
+                regAccountPlaceholder:'Hinka usuario', regPwdPlaceholder:'Minimo 8 karakter, mayúscula i minúscula', regConfirmPlaceholder:'Repití kontrashá',
+                forgotAccountPlaceholder:'Hinka usuario', forgotNewPwdPlaceholder:'Kontrashá nobo (min 8, may/min)',
+                fill_all:'Por fabor yena tur kaminda', login_fail:'Usuario of kontrashá incorékt',
+                teacherEnHint:'PROFE', studentEnHint:'ESTUDIANTE', adminEnHint:'ADMIN',
+                pwd_complexity:'Kontrashá mester tin por lo menos 8 karakter, inkluyendo mayúscula i minúscula',
+                countryLabel:'🌍 Pais/Region', realNameLabel:'📛 Nòmber kompleto', realNamePlaceholder:'Hinka bo nòmber kompleto',
+                userManage:'Maneho di cuenta', timeManage:'Maneho di tempu', newsManage:'Publicá noticia', adminChat:'Chat di admin',
+                account:'Cuenta', password:'Kontrashá', role:'Rol', country:'Pais/Region', realName:'Nòmber real', onlineStatus:'Estado', action:'Akshon',
+                forceOffline:'Saka forsa', deleteAccount:'Eliminá cuenta', cannotDelete:'No por eliminá', online:'Online', offline:'Offline',
+                confirmDelete:'Bo ta sigur ku bo ke eliminá cuenta {account}? E akshon aki no por deshasi.', deleteSuccess:'Cuenta eliminá'
+            },
+            cpe: {
+                title:'Platfòm Matematik Lachin-Karayib',
+                appZh:'Pataje Matematik Lachin-Karayib', appEn:'PLATFÒM MATEMATIK LACHIN-KARAYIB',
+                loginTitle:'Pou edikasyon matematik nou pataje', loginSub:'Platfòm sou entènèt Lachin-Karayib',
+                accountLabel:'👤 Idantifyan', pwdLabel:'🔒 Modpas', forgot:'Bliye modpas', register:'Enskri', loginBtn:'KONEKTE',
+                designer:'© Designer: Kexin Xu · Qicheng Pan · Shoushun Tao · Herryan Luo',
+                contact:'📬 Kontak: xkxpqctssherryan2026@hznu.edu',
+                slogan:'Se pou pon matematik Lachin-Karayib konekte sajès ak avni', modalTitle:'Avi',
+                teacher:'Pwofesè', student:'Elèv', admin:'Admin',
+                showPwd:'Montre', hidePwd:'Kache', regTitle:'Enskri', regSub:'Kreye kont',
+                regAccountLabel:'👤 Idantifyan', regPwdLabel:'🔒 Modpas', regConfirmLabel:'✓ Konfime', regBtn:'ENSKRI',
+                forgotTitle:' Reyini modpas', forgotSub:'Reyinisyon', forgotAccountLabel:'👤 Idantifyan', forgotNewPwdLabel:'🔒 Nouvo modpas', resetBtn:'REYINI',
+                roleTeacher:'Pwofesè', roleStudent:'Elèv',
+                loginPlaceholder:'Antre idantifyan w', pwdPlaceholder:'··········',
+                regAccountPlaceholder:'Antre idantifyan w', regPwdPlaceholder:'8 karaktè minimòm, gran ak ti lèt', regConfirmPlaceholder:'Konfime modpas',
+                forgotAccountPlaceholder:'Antre idantifyan w', forgotNewPwdPlaceholder:'Nouvo modpas (8 karaktè, gran/ti lèt)',
+                fill_all:'Tanpri ranpli tout jaden yo', login_fail:'Idantifyan oswa modpas pa kòrèk',
+                teacherEnHint:'PWOFFESÈ', studentEnHint:'ELÈV', adminEnHint:'ADMIN',
+                pwd_complexity:'Modpas dwe gen omwen 8 karaktè, ak lèt gran ak lèt ti',
+                countryLabel:'🌍 Peyi/Rejyon', realNameLabel:'📛 Non konplè', realNamePlaceholder:'Antre non konplè w',
+                userManage:'Jesyon kont', timeManage:'Jesyon tan', newsManage:'Piblikasyon', adminChat:'Chat admin',
+                account:'Kont', password:'Modpas', role:'Wòl', country:'Peyi/Rejyon', realName:'Non reyèl', onlineStatus:'Estati', action:'Aksyon',
+                forceOffline:'Fòse dekonteksyon', deleteAccount:'Efase kont', cannotDelete:'Pa ka efase', online:'Anliy', offline:'Deksonekte',
+                confirmDelete:'Èske w sèten w vle efase kont {account}? Aksyon sa a pa ka anile.', deleteSuccess:'Kont efase'
+            }
+        };
+        
+        let currentLang = 'zh';
+        let currentRole = 'teacher';
+        let currentUser = null;
+        let dashboardRole = null;
+        let adminTab = 'userManage';
+        let currentCard = 'login';
+        let currentChatPartner = null;
+        const root = document.getElementById('appRoot');
+        const defaultBg = "url('https://images.pexels.com/photos/3601425/pexels-photo-3601425.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2')";
+        const caribbeanBg = "url('https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=1260&h=750&fit=crop')";
+        function setBackground(isCaribbean) { document.body.style.backgroundImage = isCaribbean ? caribbeanBg : defaultBg; }
+        
+        let currentModal = null;
+        function showModalMessage(msg) {
+            if(currentModal) currentModal.remove();
+            const modalDiv = document.createElement('div');
+            modalDiv.className = 'modal-overlay';
+            modalDiv.style.display = 'flex';
+            modalDiv.innerHTML = `<div class="modal-card"><h3>${i18n[currentLang].modalTitle}</h3><p id="modalMessageText" style="margin-bottom:12px;">${msg}</p><button class="close-modal" id="closeModalBtn">${i18n[currentLang].modalTitle === '提示' ? '关 闭' : 'CLOSE'}</button></div>`;
+            document.body.appendChild(modalDiv);
+            currentModal = modalDiv;
+            document.getElementById('closeModalBtn').onclick = () => { modalDiv.remove(); currentModal = null; };
+            modalDiv.onclick = (e) => { if(e.target === modalDiv) { modalDiv.remove(); currentModal = null; } };
+        }
+        
+        function updatePageTitle() { document.title = i18n[currentLang].title; }
+        
+        function getTopBarHTML() {
+            const p = i18n[currentLang];
+            return `<header class="top-bar">
+                <div class="brand">
+                    <div class="brand-icon"><span>XPTL</span></div>
+                    <div class="app-name">
+                        <span class="zh">${p.appZh}</span>
+                        <span class="en">${p.appEn}</span>
+                    </div>
+                </div>
+                <div class="right-actions">
+                    <div class="role-switch">
+                        <button class="role-btn ${currentRole === 'teacher' ? 'active' : ''}" id="roleTeacher">
+                            <span>${p.teacher}</span>
+                            <span class="en-hint">${p.teacherEnHint}</span>
+                        </button>
+                        <button class="role-btn ${currentRole === 'student' ? 'active' : ''}" id="roleStudent">
+                            <span>${p.student}</span>
+                            <span class="en-hint">${p.studentEnHint}</span>
+                        </button>
+                        <button class="role-btn ${currentRole === 'admin' ? 'active' : ''}" id="roleAdmin">
+                            <span>${p.admin}</span>
+                            <span class="en-hint">${p.adminEnHint}</span>
+                        </button>
+                    </div>
+                    <div class="lang-wrapper">
+                        <span class="lang-icon">🌐</span>
+                        <select id="languageSelect">
+                            <option value="zh" ${currentLang === 'zh' ? 'selected' : ''}>中文</option>
+                            <option value="en" ${currentLang === 'en' ? 'selected' : ''}>English</option>
+                            <option value="fr" ${currentLang === 'fr' ? 'selected' : ''}>Français</option>
+                            <option value="es" ${currentLang === 'es' ? 'selected' : ''}>Español</option>
+                            <option value="ru" ${currentLang === 'ru' ? 'selected' : ''}>Русский</option>
+                            <option value="ar" ${currentLang === 'ar' ? 'selected' : ''}>العربية</option>
+                            <option value="pap" ${currentLang === 'pap' ? 'selected' : ''}>Papiamento</option>
+                            <option value="cpe" ${currentLang === 'cpe' ? 'selected' : ''}>Kreyòl</option>
+                        </select>
+                    </div>
+                </div>
+            </header>`;
+        }
+        
+        function bindTopBarEvents() {
+            const langSelect = document.getElementById('languageSelect');
+            if(langSelect) {
+                langSelect.onchange = (e) => {
+                    currentLang = e.target.value;
+                    updatePageTitle();
+                    updateCurrentCardLanguage();
+                    updateTopBarText();
+                };
+            }
+            const roleTeacher = document.getElementById('roleTeacher');
+            const roleStudent = document.getElementById('roleStudent');
+            const roleAdmin = document.getElementById('roleAdmin');
+            if(roleTeacher) roleTeacher.onclick = () => { setActiveRoleUI('teacher'); if(currentCard === 'login') updateCurrentCardLanguage(); else if(currentCard === 'register') updateCurrentCardLanguage(); else if(currentCard === 'forgot') updateCurrentCardLanguage(); };
+            if(roleStudent) roleStudent.onclick = () => { setActiveRoleUI('student'); if(currentCard === 'login') updateCurrentCardLanguage(); else if(currentCard === 'register') updateCurrentCardLanguage(); else if(currentCard === 'forgot') updateCurrentCardLanguage(); };
+            if(roleAdmin) roleAdmin.onclick = () => { setActiveRoleUI('admin'); if(currentCard === 'login') updateCurrentCardLanguage(); else if(currentCard === 'register') updateCurrentCardLanguage(); else if(currentCard === 'forgot') updateCurrentCardLanguage(); };
+        }
+        
+        function updateTopBarText() {
+            const p = i18n[currentLang];
+            const brandZh = document.querySelector('.brand .app-name .zh');
+            const brandEn = document.querySelector('.brand .app-name .en');
+            if(brandZh) brandZh.textContent = p.appZh;
+            if(brandEn) brandEn.textContent = p.appEn;
+            const teacherSpan = document.querySelector('#roleTeacher span:first-child');
+            const studentSpan = document.querySelector('#roleStudent span:first-child');
+            const adminSpan = document.querySelector('#roleAdmin span:first-child');
+            if(teacherSpan) teacherSpan.textContent = p.teacher;
+            if(studentSpan) studentSpan.textContent = p.student;
+            if(adminSpan) adminSpan.textContent = p.admin;
+            const teacherHint = document.querySelector('#roleTeacher .en-hint');
+            const studentHint = document.querySelector('#roleStudent .en-hint');
+            const adminHint = document.querySelector('#roleAdmin .en-hint');
+            if(teacherHint) teacherHint.textContent = p.teacherEnHint;
+            if(studentHint) studentHint.textContent = p.studentEnHint;
+            if(adminHint) adminHint.textContent = p.adminEnHint;
+        }
+        
+        function updateCurrentCardLanguage() {
+            const p = i18n[currentLang];
+            if(currentCard === 'login') {
+                const title = document.getElementById('loginMainTitle');
+                const sub = document.getElementById('loginSubTitle');
+                const accountLabel = document.getElementById('accountLabel');
+                const pwdLabel = document.getElementById('loginPwdLabel');
+                const forgotBtn = document.getElementById('forgotBtn');
+                const registerBtn = document.getElementById('registerBtn');
+                const loginBtn = document.getElementById('loginButton');
+                const designerLine = document.getElementById('designerLine');
+                const contactLine = document.getElementById('contactLine');
+                const sloganLine = document.getElementById('sloganLine');
+                if(title) title.textContent = p.loginTitle;
+                if(sub) sub.textContent = p.loginSub;
+                if(accountLabel) accountLabel.innerHTML = p.accountLabel;
+                if(pwdLabel) pwdLabel.innerHTML = p.pwdLabel;
+                if(forgotBtn) forgotBtn.textContent = p.forgot;
+                if(registerBtn) registerBtn.textContent = p.register;
+                if(loginBtn) loginBtn.textContent = p.loginBtn;
+                if(designerLine) designerLine.textContent = p.designer;
+                if(contactLine) contactLine.textContent = p.contact;
+                if(sloganLine) sloganLine.textContent = p.slogan;
+                const accountInput = document.getElementById('account');
+                const pwdInput = document.getElementById('loginPassword');
+                if(accountInput) accountInput.placeholder = p.loginPlaceholder;
+                if(pwdInput) pwdInput.placeholder = p.pwdPlaceholder;
+                const toggleBtn = document.getElementById('toggleLoginPwd');
+                if(toggleBtn && pwdInput) toggleBtn.textContent = pwdInput.type === 'password' ? p.showPwd : p.hidePwd;
+            } else if(currentCard === 'register') {
+                const regTitle = document.getElementById('regTitle');
+                const regSub = document.getElementById('regSub');
+                const regAccountLabel = document.getElementById('regAccountLabel');
+                const regPwdLabel = document.getElementById('regPwdLabel');
+                const regConfirmLabel = document.getElementById('regConfirmLabel');
+                const doRegisterBtn = document.getElementById('doRegisterBtn');
+                const regRoleTeacher = document.getElementById('regRoleTeacher');
+                const regRoleStudent = document.getElementById('regRoleStudent');
+                const countryLabel = document.getElementById('countryLabel');
+                const realNameLabel = document.getElementById('realNameLabel');
+                if(regTitle) regTitle.textContent = p.regTitle;
+                if(regSub) regSub.textContent = p.regSub;
+                if(regAccountLabel) regAccountLabel.innerHTML = p.regAccountLabel;
+                if(regPwdLabel) regPwdLabel.innerHTML = p.regPwdLabel;
+                if(regConfirmLabel) regConfirmLabel.innerHTML = p.regConfirmLabel;
+                if(doRegisterBtn) doRegisterBtn.textContent = p.regBtn;
+                if(regRoleTeacher) regRoleTeacher.textContent = p.roleTeacher;
+                if(regRoleStudent) regRoleStudent.textContent = p.roleStudent;
+                if(countryLabel) countryLabel.innerHTML = p.countryLabel;
+                if(realNameLabel) realNameLabel.innerHTML = p.realNameLabel;
+                const regAccount = document.getElementById('regAccount');
+                const regPassword = document.getElementById('regPassword');
+                const regConfirmPwd = document.getElementById('regConfirmPwd');
+                const regRealName = document.getElementById('regRealName');
+                if(regAccount) regAccount.placeholder = p.regAccountPlaceholder;
+                if(regPassword) regPassword.placeholder = p.regPwdPlaceholder;
+                if(regConfirmPwd) regConfirmPwd.placeholder = p.regConfirmPlaceholder;
+                if(regRealName) regRealName.placeholder = p.realNamePlaceholder;
+                const regPwdToggle = document.querySelector('.toggle-regPassword');
+                const regConfirmToggle = document.querySelector('.toggle-regConfirmPwd');
+                if(regPwdToggle && regPassword) regPwdToggle.textContent = regPassword.type === 'password' ? p.showPwd : p.hidePwd;
+                if(regConfirmToggle && regConfirmPwd) regConfirmToggle.textContent = regConfirmPwd.type === 'password' ? p.showPwd : p.hidePwd;
+            } else if(currentCard === 'forgot') {
+                const forgotTitle = document.getElementById('forgotTitle');
+                const forgotSub = document.getElementById('forgotSub');
+                const forgotAccountLabel = document.getElementById('forgotAccountLabel');
+                const forgotNewPwdLabel = document.getElementById('forgotNewPwdLabel');
+                const doResetBtn = document.getElementById('doResetBtn');
+                if(forgotTitle) forgotTitle.textContent = p.forgotTitle;
+                if(forgotSub) forgotSub.textContent = p.forgotSub;
+                if(forgotAccountLabel) forgotAccountLabel.innerHTML = p.forgotAccountLabel;
+                if(forgotNewPwdLabel) forgotNewPwdLabel.innerHTML = p.forgotNewPwdLabel;
+                if(doResetBtn) doResetBtn.textContent = p.resetBtn;
+                const forgotAccount = document.getElementById('forgotAccount');
+                const forgotNewPassword = document.getElementById('forgotNewPassword');
+                if(forgotAccount) forgotAccount.placeholder = p.forgotAccountPlaceholder;
+                if(forgotNewPassword) forgotNewPassword.placeholder = p.forgotNewPwdPlaceholder;
+                const forgotToggle = document.querySelector('.toggle-forgotNewPassword');
+                if(forgotToggle && forgotNewPassword) forgotToggle.textContent = forgotNewPassword.type === 'password' ? p.showPwd : p.hidePwd;
+                const teacherOpt = document.querySelector('#forgotRoleSelector .role-option[data-forgotrole="teacher"]');
+                const studentOpt = document.querySelector('#forgotRoleSelector .role-option[data-forgotrole="student"]');
+                if(teacherOpt) teacherOpt.textContent = p.roleTeacher;
+                if(studentOpt) studentOpt.textContent = p.roleStudent;
+            }
+        }
+        
+        function setActiveRoleUI(role) {
+            currentRole = role;
+            const url = new URL(window.location);
+            url.searchParams.set('role', role);
+            window.history.replaceState({}, '', url);
+            const teacherBtn = document.getElementById('roleTeacher');
+            const studentBtn = document.getElementById('roleStudent');
+            const adminBtn = document.getElementById('roleAdmin');
+            if(teacherBtn) teacherBtn.classList.toggle('active', role === 'teacher');
+            if(studentBtn) studentBtn.classList.toggle('active', role === 'student');
+            if(adminBtn) adminBtn.classList.toggle('active', role === 'admin');
+        }
+        
+        function isPasswordValid(pwd) {
+            if(pwd.length < 8) return false;
+            return /[A-Z]/.test(pwd) && /[a-z]/.test(pwd);
+        }
+        
+        // ======================== 登录界面 ========================
+        function renderLogin() {
+            currentCard = 'login';
+            setBackground(false);
+            const p = i18n[currentLang];
+            root.innerHTML = getTopBarHTML() + `
+            <div class="main-content">
+                <div class="login-card">
+                    <div class="card-header">
+                        <div class="main-title" id="loginMainTitle">${p.loginTitle}</div>
+                        <div class="sub-title" id="loginSubTitle">${p.loginSub}</div>
+                    </div>
+                    <form id="loginForm">
+                        <div class="input-group">
+                            <label id="accountLabel">${p.accountLabel}</label>
+                            <input type="text" id="account" class="input-field" placeholder="${p.loginPlaceholder}" required>
+                        </div>
+                        <div class="input-group">
+                            <label id="loginPwdLabel">${p.pwdLabel}</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="loginPassword" class="input-field" placeholder="${p.pwdPlaceholder}" required>
+                                <button type="button" class="toggle-password" id="toggleLoginPwd">${p.showPwd}</button>
+                            </div>
+                        </div>
+                        <div class="form-options">
+                            <button type="button" class="link-btn" id="forgotBtn">${p.forgot}</button>
+                            <button type="button" class="link-btn" id="registerBtn">${p.register}</button>
+                        </div>
+                        <button type="submit" class="login-btn" id="loginButton">${p.loginBtn}</button>
+                    </form>
+                    <div class="footer-note">
+                        <div class="designer-wrapper"><div class="designer-line" id="designerLine">${p.designer}</div></div>
+                        <p id="contactLine" style="margin-top:12px;">${p.contact}</p>
+                        <p id="sloganLine">${p.slogan}</p>
+                    </div>
+                </div>
+            </div>`;
+            bindTopBarEvents();
+            document.getElementById('loginForm').addEventListener('submit', (e) => { e.preventDefault(); handleLogin(); });
+            document.getElementById('forgotBtn').onclick = () => renderForgot();
+            document.getElementById('registerBtn').onclick = () => renderRegister();
+            const toggleBtn = document.getElementById('toggleLoginPwd');
+            const pwdInput = document.getElementById('loginPassword');
+            toggleBtn.onclick = () => {
+                const type = pwdInput.type === 'password' ? 'text' : 'password';
+                pwdInput.type = type;
+                toggleBtn.innerText = type === 'password' ? i18n[currentLang].showPwd : i18n[currentLang].hidePwd;
+            };
+            updatePageTitle();
+        }
+        
+        function handleLogin() {
+            const account = document.getElementById('account').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            if(!account || !password) { showModalMessage(i18n[currentLang].fill_all); return; }
+            const users = getUsers();
+            const user = users.find(u => u.account === account && u.password === password && u.role === currentRole);
+            if(!user) { showModalMessage(i18n[currentLang].login_fail); return; }
+            user.online = true; user.lastLoginTime = Date.now();
+            saveUsers(users);
+            setSession({ account: user.account, role: user.role, loginTime: Date.now() });
+            currentUser = user; dashboardRole = user.role;
+            if(user.role === 'admin') renderAdminDashboard();
+            else renderUserDashboard();
+        }
+        
+        // ======================== 注册界面 ========================
+        function renderRegister() {
+            currentCard = 'register';
+            setBackground(true);
+            const p = i18n[currentLang];
+            const countryOptions = countryList.map(c => `<option value="${c}">${c}</option>`).join('');
+            root.innerHTML = getTopBarHTML() + `
+            <div class="main-content">
+                <div class="register-card">
+                    <div class="card-header">
+                        <div class="main-title" id="regTitle">${p.regTitle}</div>
+                        <div class="sub-title" id="regSub">${p.regSub}</div>
+                    </div>
+                    <div class="role-selector" id="regRoleSelector">
+                        <div class="role-option active" data-regrole="teacher" id="regRoleTeacher">${p.roleTeacher}</div>
+                        <div class="role-option" data-regrole="student" id="regRoleStudent">${p.roleStudent}</div>
+                    </div>
+                    <div class="input-group"><label id="regAccountLabel">${p.regAccountLabel}</label><input type="text" id="regAccount" class="input-field" placeholder="${p.regAccountPlaceholder}"></div>
+                    <div class="input-group"><label id="regPwdLabel">${p.regPwdLabel}</label><div class="password-wrapper"><input type="password" id="regPassword" class="input-field" placeholder="${p.regPwdPlaceholder}"><button type="button" class="toggle-password toggle-regPassword">${p.showPwd}</button></div></div>
+                    <div class="input-group"><label id="regConfirmLabel">${p.regConfirmLabel}</label><div class="password-wrapper"><input type="password" id="regConfirmPwd" class="input-field" placeholder="${p.regConfirmPlaceholder}"><button type="button" class="toggle-password toggle-regConfirmPwd">${p.showPwd}</button></div></div>
+                    <div class="input-group"><label id="realNameLabel">${p.realNameLabel}</label><input type="text" id="regRealName" class="input-field" placeholder="${p.realNamePlaceholder}"></div>
+                    <div class="input-group"><label id="countryLabel">${p.countryLabel}</label><select id="regCountry" class="input-field">${countryOptions}</select></div>
+                    <button class="action-btn" id="doRegisterBtn">${p.regBtn}</button>
+                    <div class="back-link"><button id="backToLoginFromReg">← ${p.regBtn === '注 册' ? '返回登录' : 'Back to Login'}</button></div>
+                </div>
+            </div>`;
+            bindTopBarEvents();
+            document.getElementById('backToLoginFromReg').onclick = () => renderLogin();
+            document.getElementById('doRegisterBtn').onclick = () => {
+                const account = document.getElementById('regAccount').value.trim();
+                const pwd = document.getElementById('regPassword').value;
+                const confirm = document.getElementById('regConfirmPwd').value;
+                const realName = document.getElementById('regRealName').value.trim();
+                const country = document.getElementById('regCountry').value;
+                if(!account || !pwd || !confirm || !realName) { showModalMessage(p.fill_all); return; }
+                if(pwd !== confirm) { showModalMessage('两次密码不一致'); return; }
+                if(!isPasswordValid(pwd)) { showModalMessage(p.pwd_complexity); return; }
+                let users = getUsers();
+                if(users.find(u => u.account === account)) { showModalMessage('账号已存在'); return; }
+                if(ADMIN_ACCOUNTS.includes(account)) { showModalMessage('该账号为管理端保留'); return; }
+                let selectedRole = document.querySelector('#regRoleSelector .role-option.active').getAttribute('data-regrole');
+                users.push({ account, password: pwd, role: selectedRole, country, realName, nickname: account, gender: '', birthday: '', online: false, totalSeconds: 0, lastLoginTime: null, registerTime: Date.now() });
+                saveUsers(users);
+                showModalMessage('注册成功，请登录');
+                renderLogin();
+            };
+            document.querySelectorAll('#regRoleSelector .role-option').forEach(opt => { opt.onclick = function() { document.querySelectorAll('#regRoleSelector .role-option').forEach(c=>c.classList.remove('active')); this.classList.add('active'); }; });
+            document.querySelectorAll('.toggle-regPassword, .toggle-regConfirmPwd').forEach(btn => {
+                btn.onclick = function() { 
+                    let inp = this.parentElement.querySelector('input'); 
+                    inp.type = inp.type==='password'?'text':'password'; 
+                    this.innerText = inp.type === 'password' ? p.showPwd : p.hidePwd;
+                };
+            });
+            updatePageTitle();
+        }
+        
+        // ======================== 忘记密码界面 ========================
+        function renderForgot() {
+            currentCard = 'forgot';
+            setBackground(true);
+            const p = i18n[currentLang];
+            root.innerHTML = getTopBarHTML() + `
+            <div class="main-content">
+                <div class="forgot-card">
+                    <div class="card-header">
+                        <div class="main-title" id="forgotTitle">${p.forgotTitle}</div>
+                        <div class="sub-title" id="forgotSub">${p.forgotSub}</div>
+                    </div>
+                    <div class="role-selector" id="forgotRoleSelector">
+                        <div class="role-option active" data-forgotrole="teacher">${p.roleTeacher}</div>
+                        <div class="role-option" data-forgotrole="student">${p.roleStudent}</div>
+                    </div>
+                    <div class="input-group"><label id="forgotAccountLabel">${p.forgotAccountLabel}</label><input type="text" id="forgotAccount" class="input-field" placeholder="${p.forgotAccountPlaceholder}"></div>
+                    <div class="input-group"><label id="forgotNewPwdLabel">${p.forgotNewPwdLabel}</label><div class="password-wrapper"><input type="password" id="forgotNewPassword" class="input-field" placeholder="${p.forgotNewPwdPlaceholder}"><button type="button" class="toggle-password toggle-forgotNewPassword">${p.showPwd}</button></div></div>
+                    <button class="action-btn" id="doResetBtn">${p.resetBtn}</button>
+                    <div class="back-link"><button id="backToLoginFromForgot">← ${p.resetBtn === '重置密码' ? '返回登录' : 'Back to Login'}</button></div>
+                </div>
+            </div>`;
+            bindTopBarEvents();
+            document.getElementById('backToLoginFromForgot').onclick = () => renderLogin();
+            document.getElementById('doResetBtn').onclick = () => {
+                const acc = document.getElementById('forgotAccount').value.trim();
+                const newp = document.getElementById('forgotNewPassword').value;
+                let role = document.querySelector('#forgotRoleSelector .role-option.active').getAttribute('data-forgotrole');
+                let users = getUsers();
+                let user = users.find(u => u.account === acc && u.role === role);
+                if(!user) { showModalMessage('账号不存在'); return; }
+                if(!isPasswordValid(newp)) { showModalMessage(p.pwd_complexity); return; }
+                user.password = newp;
+                saveUsers(users);
+                showModalMessage('重置成功');
+                renderLogin();
+            };
+            document.querySelectorAll('#forgotRoleSelector .role-option').forEach(opt => { opt.onclick = function() { document.querySelectorAll('#forgotRoleSelector .role-option').forEach(c=>c.classList.remove('active')); this.classList.add('active'); }; });
+            const forgotToggle = document.querySelector('.toggle-forgotNewPassword');
+            const forgotInp = document.getElementById('forgotNewPassword');
+            if(forgotToggle && forgotInp) {
+                forgotToggle.onclick = () => {
+                    const type = forgotInp.type === 'password' ? 'text' : 'password';
+                    forgotInp.type = type;
+                    forgotToggle.innerText = type === 'password' ? p.showPwd : p.hidePwd;
+                };
+            }
+            updatePageTitle();
+        }
+        
+        // ======================== 管理端后台（完整保留） ========================
+        function renderAdminDashboard() {
+            const p = i18n[currentLang];
+            root.innerHTML = `<div class="dashboard"><div class="dashboard-header"><div class="avatar-area" id="avatarBtn"><div class="avatar">👤</div><div class="user-name">${currentUser.nickname}</div></div><div class="settings-btn" id="settingsBtn">⚙️ 设置</div></div><div class="admin-layout"><div class="sidebar"><div class="sidebar-item active" data-tab="userManage">📋 ${p.userManage}</div><div class="sidebar-item" data-tab="timeManage">⏱️ ${p.timeManage}</div><div class="sidebar-item" data-tab="newsManage">📢 ${p.newsManage}</div><div class="sidebar-item" data-tab="adminChat">💬 ${p.adminChat}</div></div><div class="main-content" id="adminMainArea"></div></div></div>`;
+            document.querySelectorAll('.sidebar-item').forEach(el => {
+                el.addEventListener('click', () => { adminTab = el.getAttribute('data-tab'); renderAdminContent(); document.querySelectorAll('.sidebar-item').forEach(i=>i.classList.remove('active')); el.classList.add('active'); });
+            });
+            document.getElementById('avatarBtn').addEventListener('click', () => showProfileModal());
+            document.getElementById('settingsBtn').addEventListener('click', () => showSettingsModal());
+            renderAdminContent();
+        }
+        
+        function renderAdminContent() {
+            const container = document.getElementById('adminMainArea');
+            const p = i18n[currentLang];
+            if(adminTab === 'userManage') {
+                const users = getUsers();
+                let html = `<table class="data-table"><thead><tr><th>${p.account}</th><th>${p.password}</th><th>${p.realName}</th><th>${p.role}</th><th>${p.country}</th><th>${p.onlineStatus}</th><th>${p.action}</th></thead><tbody>`;
+                users.forEach(u => {
+                    const isAdmin = ADMIN_ACCOUNTS.includes(u.account);
+                    const isSelf = currentUser.account === u.account;
+                    html += `<tr>
+                        <td>${u.account}</td>
+                        <td>${u.password}</td>
+                        <td>${u.realName || '-'}</td>
+                        <td>${u.role}</td>
+                        <td>${u.country || '-'}</td>
+                        <td>${u.online ? '🟢 ' + p.online : '⚫ ' + p.offline}</td>
+                        <td>
+                            ${!isAdmin ? `<button class="force-offline" data-account="${u.account}">${p.forceOffline}</button>` : '<span style="opacity:0.5;">'+p.cannotDelete+'</span>'}
+                            ${!isAdmin && !isSelf ? `<button class="delete-account" data-account="${u.account}" style="margin-left:8px; background:#c0392b;">${p.deleteAccount}</button>` : ''}
+                        </td>
+                    </tr>`;
+                });
+                html += `</tbody></table>`;
+                container.innerHTML = html;
+                document.querySelectorAll('.force-offline').forEach(btn => {
+                    btn.onclick = () => { let acc = btn.getAttribute('data-account'); let users = getUsers(); let u = users.find(u=>u.account===acc); if(u && !ADMIN_ACCOUNTS.includes(acc)) { u.online=false; saveUsers(users); renderAdminContent(); } };
+                });
+                document.querySelectorAll('.delete-account').forEach(btn => {
+                    btn.onclick = () => {
+                        let acc = btn.getAttribute('data-account');
+                        let confirmMsg = p.confirmDelete.replace('{account}', acc);
+                        if(confirm(confirmMsg)) {
+                            let users = getUsers();
+                            let newUsers = users.filter(u => u.account !== acc);
+                            saveUsers(newUsers);
+                            showModalMessage(p.deleteSuccess);
+                            renderAdminContent();
+                        }
+                    };
+                });
+            } else if(adminTab === 'timeManage') {
+                const users = getUsers();
+                let html = `<table class="data-table"><thead><tr><th>${p.account}</th><th>${p.realName}</th><th>累计使用(秒)</th><th>上次登录时间</th><th>${p.action}</th></thead><tbody>`;
+                users.forEach(u => {
+                    const isAdmin = ADMIN_ACCOUNTS.includes(u.account);
+                    let last = u.lastLoginTime ? new Date(u.lastLoginTime).toLocaleString() : '从未';
+                    html += `<tr>
+                        <td>${u.account}</td>
+                        <td>${u.realName || '-'}</td>
+                        <td>${Math.floor(u.totalSeconds)}</td>
+                        <td>${last}</td>
+                        <td>${!isAdmin ? `<button class="force-kick" data-account="${u.account}">${p.forceOffline}</button>` : '<span>'+p.cannotDelete+'</span>'}
+                        </td>
+                    </tr>`;
+                });
+                html += `</tbody></table>`;
+                container.innerHTML = html;
+                document.querySelectorAll('.force-kick').forEach(btn => {
+                    btn.onclick = () => { let acc = btn.getAttribute('data-account'); let users = getUsers(); let u = users.find(u=>u.account===acc); if(u && !ADMIN_ACCOUNTS.includes(acc)) { u.online=false; saveUsers(users); renderAdminContent(); } };
+                });
+            } else if(adminTab === 'newsManage') {
+                const news = getNews();
+                let html = `<div style="margin-bottom:20px;"><button id="publishNewsBtn">+ ${p.newsManage}</button></div><div id="newsList">`;
+                news.slice().reverse().forEach(n => {
+                    html += `<div class="news-card"><div class="flex-between"><strong>${n.title}</strong><small>${new Date(n.publishTime).toLocaleString()}</small></div><div>${n.content || ''}${n.image ? `<br><img src="${n.image}" style="max-width:100%; border-radius:12px; margin-top:8px;">` : ''}</div><button class="delete-news" data-id="${n.id}">删除</button></div>`;
+                });
+                html += `</div>`;
+                container.innerHTML = html;
+                document.getElementById('publishNewsBtn').onclick = () => showNewsEditor();
+                document.querySelectorAll('.delete-news').forEach(btn => {
+                    btn.onclick = () => { let id = parseInt(btn.getAttribute('data-id')); let curr = getNews().filter(n=>n.id!==id); saveNews(curr); renderAdminContent(); };
+                });
+            } else if(adminTab === 'adminChat') {
+                renderAdminChatUI(container);
+            }
+        }
+        
+        // 管理员对话（保持不变）
+        function renderAdminChatUI(container) {
+            const admins = ADMIN_ACCOUNTS.filter(a => a !== currentUser.account);
+            const chats = getAdminChats();
+            const chatId = currentChatPartner ? `admin_${[currentUser.account, currentChatPartner].sort().join('_')}` : null;
+            const messages = chatId ? (chats[chatId] || []) : [];
+            let html = `<div class="chat-container"><div class="chat-users">${admins.map(admin => `<div class="chat-user-item ${currentChatPartner === admin ? 'active' : ''}" data-admin="${admin}">${admin}</div>`).join('')}</div>`;
+            html += `<div class="chat-messages" id="chatMessagesArea">`;
+            messages.forEach(msg => {
+                const isSelf = msg.sender === currentUser.account;
+                html += `<div class="chat-bubble ${isSelf ? 'self' : ''}"><strong>${msg.sender}</strong><br>${msg.text}<br><small>${new Date(msg.time).toLocaleString()}</small></div>`;
+            });
+            html += `</div><div class="chat-input-area"><input type="text" id="chatInput" class="chat-input" placeholder="输入消息..."><button id="sendChatBtn">发送</button></div></div>`;
+            container.innerHTML = html;
+            document.querySelectorAll('.chat-user-item').forEach(el => {
+                el.onclick = () => { currentChatPartner = el.getAttribute('data-admin'); renderAdminChatUI(container); };
+            });
+            const sendBtn = document.getElementById('sendChatBtn');
+            const chatInput = document.getElementById('chatInput');
+            if(sendBtn && chatInput) {
+                sendBtn.onclick = () => { sendAdminMessage(container); };
+                chatInput.onkeypress = (e) => { if(e.key === 'Enter') sendAdminMessage(container); };
+            }
+            function sendAdminMessage(cont) {
+                if(!currentChatPartner) { showModalMessage('请先选择一位管理员'); return; }
+                const text = chatInput.value.trim();
+                if(!text) return;
+                const chatId = `admin_${[currentUser.account, currentChatPartner].sort().join('_')}`;
+                let chats = getAdminChats();
+                if(!chats[chatId]) chats[chatId] = [];
+                chats[chatId].push({ sender: currentUser.account, text, time: Date.now() });
+                saveAdminChats(chats);
+                chatInput.value = '';
+                renderAdminChatUI(cont);
+            }
+            const msgArea = document.getElementById('chatMessagesArea');
+            if(msgArea) msgArea.scrollTop = msgArea.scrollHeight;
+        }
+        
+        function showNewsEditor() {
+            const modalDiv = document.createElement('div'); modalDiv.className = 'modal';
+            modalDiv.innerHTML = `<div class="modal-content" style="width:600px;"><h3>发布头条</h3><div class="input-group"><label>标题</label><input id="newsTitle" class="input-field" placeholder="请输入标题"></div><div class="input-group"><label>正文（支持图片）</label><div id="editorContent" contenteditable="true" style="min-height:150px; background:rgba(255,255,255,0.15); border-radius:24px; padding:12px; color:white;"></div></div><div class="input-group"><label>上传图片</label><input type="file" id="newsImage" accept="image/*"></div><div class="flex-between mt-4"><button id="submitNewsBtn">发布</button><button id="cancelNewsBtn">取消</button></div></div>`;
+            document.body.appendChild(modalDiv);
+            const fileInput = document.getElementById('newsImage');
+            fileInput.onchange = function(e) {
+                const file = e.target.files[0];
+                if(file) {
+                    const reader = new FileReader();
+                    reader.onload = function(ev) {
+                        const imgTag = `<img src="${ev.target.result}" style="max-width:100%; border-radius:12px; margin:8px 0;">`;
+                        document.getElementById('editorContent').innerHTML += imgTag;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+            document.getElementById('submitNewsBtn').onclick = () => {
+                const title = document.getElementById('newsTitle').value.trim();
+                const contentHtml = document.getElementById('editorContent').innerHTML;
+                if(!title) { showModalMessage('请输入标题'); return; }
+                const news = getNews();
+                news.push({ id: Date.now(), title, content: contentHtml, image: null, publishTime: Date.now() });
+                saveNews(news);
+                modalDiv.remove();
+                renderAdminContent();
+            };
+            document.getElementById('cancelNewsBtn').onclick = () => modalDiv.remove();
+        }
+        
+        function showProfileModal() {
+            const modalDiv = document.createElement('div'); modalDiv.className = 'modal';
+            modalDiv.innerHTML = `<div class="modal-content"><h3>编辑个人资料</h3><div class="input-group"><label>昵称</label><input id="editNickname" class="input-field" value="${currentUser.nickname||''}"></div><div class="input-group"><label>性别</label><select id="editGender" class="input-field"><option>男</option><option>女</option><option>其他</option></select></div><div class="input-group"><label>生日</label><input id="editBirthday" type="date" class="input-field" value="${currentUser.birthday||''}"></div><div class="flex-between mt-4"><button id="saveProfileBtn">保存</button><button id="closeModalBtn">取消</button></div></div>`;
+            document.body.appendChild(modalDiv);
+            document.getElementById('editGender').value = currentUser.gender || '男';
+            document.getElementById('saveProfileBtn').onclick = () => {
+                currentUser.nickname = document.getElementById('editNickname').value;
+                currentUser.gender = document.getElementById('editGender').value;
+                currentUser.birthday = document.getElementById('editBirthday').value;
+                let users = getUsers(); let idx = users.findIndex(u=>u.account===currentUser.account); if(idx!==-1) users[idx]=currentUser; saveUsers(users);
+                modalDiv.remove(); if(dashboardRole==='admin') renderAdminDashboard(); else renderUserDashboard();
+            };
+            document.getElementById('closeModalBtn').onclick = () => modalDiv.remove();
+        }
+        
+        function showSettingsModal() {
+            const modalDiv = document.createElement('div'); modalDiv.className = 'modal';
+            modalDiv.innerHTML = `<div class="modal-content"><h3>修改密码</h3><div class="input-group"><label>原密码</label><input id="oldPwd" type="password" class="input-field"></div><div class="input-group"><label>新密码</label><input id="newPwd1" type="password" class="input-field" placeholder="至少8位，含大小写"></div><div class="flex-between mt-4"><button id="changePwdBtn">确认修改</button><button id="logoutBtn">退出登录</button><button id="closeSetBtn">取消</button></div></div>`;
+            document.body.appendChild(modalDiv);
+            document.getElementById('changePwdBtn').onclick = () => {
+                let old = document.getElementById('oldPwd').value;
+                let newp = document.getElementById('newPwd1').value;
+                if(old !== currentUser.password) { showModalMessage('原密码错误'); return; }
+                if(!isPasswordValid(newp)) { showModalMessage(i18n[currentLang].pwd_complexity); return; }
+                currentUser.password = newp;
+                let users = getUsers(); let idx = users.findIndex(u=>u.account===currentUser.account); if(idx!==-1) users[idx]=currentUser; saveUsers(users);
+                showModalMessage('密码已修改，请重新登录');
+                clearSession(); renderLogin(); modalDiv.remove();
+            };
+            document.getElementById('logoutBtn').onclick = () => {
+                let users = getUsers(); let u = users.find(us=>us.account===currentUser.account); if(u) u.online=false; saveUsers(users);
+                clearSession(); renderLogin(); modalDiv.remove();
+            };
+            document.getElementById('closeSetBtn').onclick = () => modalDiv.remove();
+        }
+        
+        function renderUserDashboard() {
+            const p = i18n[currentLang];
+            root.innerHTML = `<div class="dashboard"><div class="dashboard-header"><div class="avatar-area" id="avatarBtnUser"><div class="avatar">👤</div><div class="user-name">${currentUser.nickname}</div></div><div class="settings-btn" id="settingsBtnUser">⚙️ 设置</div></div><div style="padding:24px; max-width:800px; margin:0 auto;"><h2 style="color:white;">📰 ${p.newsManage}</h2><div id="newsFeed"></div></div></div>`;
+            document.getElementById('avatarBtnUser').onclick = () => showProfileModal();
+            document.getElementById('settingsBtnUser').onclick = () => showSettingsModal();
+            function loadNews() { const feed = document.getElementById('newsFeed'); if(feed) { const news = getNews(); feed.innerHTML = news.slice().reverse().map(n=>`<div class="news-card"><h3>${n.title}</h3><small>${new Date(n.publishTime).toLocaleString()}</small><div style="margin-top:8px;">${n.content || ''}${n.image ? `<br><img src="${n.image}" style="max-width:100%; border-radius:12px;">` : ''}</div></div>`).join(''); } }
+            loadNews();
+            setInterval(() => { if(document.getElementById('newsFeed')) loadNews(); }, 5000);
+        }
+        
+        function checkSession() {
+            const sess = getSession();
+            if(sess) {
+                const users = getUsers();
+                const user = users.find(u => u.account === sess.account);
+                if(user && user.password === sess.password) {
+                    currentUser = user; dashboardRole = user.role;
+                    if(user.role === 'admin') renderAdminDashboard();
+                    else renderUserDashboard();
+                    return true;
+                } else { clearSession(); return false; }
+            }
+            return false;
+        }
+        
+        if(!checkSession()) renderLogin();
+        
+        setInterval(() => {
+            let users = getUsers();
+            let updated = false;
+            users.forEach(u => { if(u.online && u.lastLoginTime) { u.totalSeconds = (u.totalSeconds || 0) + 60; updated = true; } });
+            if(updated) saveUsers(users);
+        }, 60000);
+    })();
+</script>
+</body>
+</html>
